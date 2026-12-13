@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Order groceries online from Sri Balamurugan Super Market, Nelvoy X Road, Retamangalam School Road. Home delivery or pickup. Pay by cash or UPI.">
+<meta name="theme-color" content="#10603a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Sri Balamurugan Super Market","address":"Nelvoy X Road, Retamangalam School Road","telephone":["+919344933694","+919965750447"]}</script>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Sri Balamurugan Super Market</title>
+<meta name="claude:search" content="Online grocery store for Sri Balamurugan Super Market with search in Tamil and English, cart, checkout with cash or UPI, customer accounts, order tracking and an owner admin page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Mukta+Malar:wght@400;600;700&display=swap">
+<style>
+/* layout: sticky search bar, category chips, product grid; cart, checkout, orders and admin as hash views */
+:root{--bg:#f5f7f2;--card:#fff;--ink:#17261c;--mute:#5a675d;--line:#dde3d9;--leaf:#10603a;--on-leaf:#fff;--go:#10603a;--on-go:#fff;--sun:#ffc62e;--on-sun:#2b2000;--soft:#e7f1e6;--bad:#b3261e;
+--head:'Baloo Thambi 2','Mukta Malar',system-ui,sans-serif;--body:'Mukta Malar',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101712;--card:#18221b;--ink:#e8efe7;--mute:#9fb0a3;--line:#2c3a30;--go:#5ccb8c;--on-go:#06210f;--soft:#1f2f23;--bad:#ff9a90;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101712;--card:#18221b;--ink:#e8efe7;--mute:#9fb0a3;--line:#2c3a30;--go:#5ccb8c;--on-go:#06210f;--soft:#1f2f23;--bad:#ff9a90;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--leaf);z-index:10}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--leaf);color:var(--on-leaf);border-bottom:4px solid var(--sun)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
+.logo{font:800 1.3rem/1.2 var(--head);text-decoration:none;color:inherit;margin-right:auto}
+.logo small{display:block;font:400 .85rem var(--body)}
+header nav{display:flex;gap:6px;flex-wrap:wrap}
+header nav a{color:inherit;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:8px}
+header nav a.cart{background:var(--sun);color:var(--on-sun)}
+#q{flex:1 1 100%;border:0}
+h1,h2,h3{font-family:var(--head);line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:1.4rem}h3{font-size:1.1rem}
+input,select,textarea{font:1rem var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;max-width:100%;width:100%}
+input[type=radio],input[type=checkbox]{width:auto}
+button,.btn{font:700 1rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.go{background:var(--go);border-color:var(--go);color:var(--on-go)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.5;cursor:wait}
+main{padding-block:16px 40px;min-height:60vh}
+.stack{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.narrow{max-width:560px;margin:0 auto}
+.banner{background:var(--sun);color:var(--on-sun);padding:6px 0;font-weight:700;font-size:.95rem}
+.hero{background:var(--soft);border-radius:14px;padding:20px}
+.hero h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800}
+.hero p{margin:6px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips button{white-space:nowrap;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--go);color:var(--on-go);border-color:var(--go)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:10px}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.card{display:flex;flex-direction:column;gap:6px;position:relative}
+.pic{aspect-ratio:4/3;background:var(--soft);border-radius:8px;display:grid;place-items:center;font-size:3rem;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.off{position:absolute;top:8px;left:8px;background:var(--sun);color:var(--on-sun);font-weight:700;font-size:.8rem;padding:1px 8px;border-radius:6px}
+.fav{position:absolute;top:6px;right:6px;border:0;background:var(--card);padding:0;width:32px;height:32px;border-radius:99px}
+.card .ta,.mute{color:var(--mute)}
+.card .end{margin-top:auto;display:grid;gap:6px}
+.price b{font-size:1.15rem;margin-right:6px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qty button{width:38px;height:36px;padding:0}
+.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}
+.line>span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+.sum{display:flex;justify-content:space-between;gap:12px}
+.total{font:800 1.25rem var(--head)}
+label{display:grid;gap:3px;font-weight:700}
+label.opt{display:flex;gap:8px;align-items:center;font-weight:400}
+.err{color:var(--bad);font-weight:700;margin:0}
+.tag{background:var(--soft);border-radius:6px;padding:1px 8px;font-weight:700}
+.steps{display:flex;gap:4px;list-style:none;padding:0;margin:0;font-size:.8rem}
+.steps li{flex:1;border-top:5px solid var(--line);padding-top:3px}
+.steps li.done{border-color:var(--go);font-weight:700}
+#qr{background:#fff;padding:12px;width:max-content;border-radius:8px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start}
+#ring{position:fixed;left:16px;right:16px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--sun);color:var(--on-sun);font-size:1.2rem;padding:14px}
+footer{border-top:1px solid var(--line);padding-block:20px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;z-index:20;max-width:90%}
+</style>
+
+<div class="banner" id="demo" hidden><div class="wrap">Demo mode: sample prices. Orders are saved only on this device.</div></div>
+<header><div class="wrap">
+  <a class="logo" href="#home">Sri Balamurugan Super Market<small>ஸ்ரீ பாலமுருகன் சூப்பர் மார்க்கெட்</small></a>
+  <nav><a href="#orders">My orders</a><a href="#account" id="acc">Log in</a><a class="cart" href="#cart" id="cartlink">Cart</a></nav>
+  <input id="q" type="search" placeholder="Search rice, arisi, அரிசி…" aria-label="Search products">
+</div></header>
+<main class="wrap" id="view"><p>Loading products…</p></main>
+<footer><div class="wrap stack">
+  <div><b>Sri Balamurugan Super Market</b><br>Nelvoy X Road, Retamangalam School Road<br>Phone: <a href="tel:+919344933694" style="color:inherit">93449 33694</a> / <a href="tel:+919965750447" style="color:inherit">99657 50447</a></div>
+  <div id="shopinfo" class="mute"></div>
+  <div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/919344933694">WhatsApp us</a> <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sri+Balamurugan+Super+Market+Nelvoy+X+Road+Retamangalam">Find on map</a> <a class="btn" href="#admin">Shop owner</a></div>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+<button id="ring" hidden></button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Setup: paste the two values from your Supabase project between the quotes below. Leave both empty for the demo.
+const SUPABASE_URL = 'https://cjjxtlpcelwvdamaubca.supabase.co';       // your Project URL, like https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqanh0bHBjZWx3dmRhbWF1YmNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNzQ5MjQsImV4cCI6MjExMjY1MDkyNH0.AKXmqXiP0Xg77QfE0313R5fPT8OqFgGvLr2aK77ZjY0';  // your anon / publishable key (safe to show in a website)
+const API_URL = SUPABASE_URL ? SUPABASE_URL.replace(/\/$/, '') + '/functions/v1/api' : '';
+const WHATSAPP = '919344933694';
+/* Store rules. One copy of this logic runs in the Supabase function and in the demo. */
+class UserError extends Error {}
+const DEFAULT_UPI = 'paytmqr6ql1ek@ptys';
+const STATUSES = ['New','Accepted','Packed','Out for delivery','Completed','Cancelled'];
+const SETTING_KEYS = ['upiId','deliveryFee','freeAbove','minOrder','slots','hours','area','fssai'];
+const MUTATING = new Set(['login','placeOrder','cancelOrder','sendUtr','updateOrder','saveProducts','deleteProduct','saveSettings']);
+async function handle(req, db, env){
+  const fail = m => { throw new UserError(m); };
+  const str = (v,n) => String(v == null ? '' : v).trim().slice(0, n || 120);
+  const num = v => Math.max(0, Math.round((+v || 0) * 100) / 100);
+  const phoneOf = v => { const p = str(v,20).replace(/\D/g,'').slice(-10); if(!/^[6-9]\d{9}$/.test(p)) fail('Enter a 10-digit mobile number.'); return p; };
+  const settings = async () => { const raw = await db.getSettings(), s = {}; SETTING_KEYS.forEach(k => s[k] = raw[k] == null ? '' : String(raw[k])); s.upiId = s.upiId || DEFAULT_UPI; return s; };
+  const me = async () => { const t = str(req.token,80); return (t && await db.customerByToken(t)) || fail('Please log in again.'); };
+  const admin = async () => { await db.rateCheck('admin', 10); if(!env.isAdmin(str(req.password,100))){ await db.rateHit('admin', 900); fail('Wrong admin password.'); } };
+  const adminData = async () => ({orders: await db.listOrders({limit:300}), products: await db.listProducts(false), settings: await settings(), customers: await db.listCustomers(1000)});
+  const cleanProduct = p => ({id: str(p.id,60), cat: str(p.cat,60) || 'Others', en: str(p.en) || fail('Product name is needed.'), ta: str(p.ta), pack: str(p.pack,40),
+    mrp: num(p.mrp), price: num(p.price) || fail('Selling price is needed for ' + str(p.en)), avail: !(p.avail === false || p.avail === 'false'), img: /^https:\/\//.test(p.img || '') ? str(p.img,500) : ''});
+
+  const out = await (async () => { switch(req.action){
+    case 'catalog': { const s = await settings(); s.online = !!env.online; return {products: await db.listProducts(true), settings: s}; }
+    case 'login': {
+      const phone = phoneOf(req.phone), name = str(req.name,60);
+      let c = await db.customerByPhone(phone);
+      if(!c){
+        if(!name) fail('First time here? Please enter your name too.');
+        await db.rateCheck('newcust', 100); await db.rateHit('newcust', 3600);
+        c = {phone, name, address:'', token: env.uuid()}; await db.saveCustomer(c);
+      } else if(!c.token){ c.token = env.uuid(); await db.saveCustomer(c); }
+      return {phone:c.phone, name:c.name, address:c.address || '', token:c.token};
+    }
+    case 'placeOrder': {
+      const c = await me(), s = await settings();
+      if(!Array.isArray(req.items) || !req.items.length || req.items.length > 80) fail('Your cart must have 1 to 80 products.');
+      await db.rateCheck('orders', 300);
+      if(await db.countOrders(c.phone, 'New') >= 5) fail('You have 5 orders waiting. Please call the shop.');
+      const want = new Map();
+      for(const i of req.items){ const qty = Math.floor(+i.qty); if(!(qty >= 1 && qty <= 50)) fail('Quantity must be 1 to 50.'); const id = str(i.id,60); want.set(id, Math.min(50, (want.get(id) || 0) + qty)); }
+      const found = await db.productsByIds([...want.keys()]);
+      const items = [...want].map(([id,qty]) => { const p = found.find(x => x.id === id && x.avail !== false && String(x.avail) !== 'false') || fail('An item in your cart is no longer available. Remove it and try again.');
+        return {id:p.id, en:p.en, ta:p.ta, pack:p.pack, price:+p.price, mrp:+p.mrp, qty}; });
+      const subtotal = num(items.reduce((t,i) => t + i.price * i.qty, 0));
+      const mode = req.mode === 'Delivery' ? 'Delivery' : 'Pickup', address = str(req.address,300);
+      if(mode === 'Delivery' && !address) fail('Enter your delivery address.');
+      if(mode === 'Delivery' && subtotal < num(s.minOrder)) fail('Minimum order for delivery is ₹' + num(s.minOrder));
+      const fee = mode === 'Delivery' && !(num(s.freeAbove) && subtotal >= num(s.freeAbove)) ? num(s.deliveryFee) : 0;
+      const pay = req.pay === 'Online' && env.online ? 'Online' : req.pay === 'UPI' && s.upiId ? 'UPI' : 'Cash';
+      let order = await db.createOrder({phone:c.phone, name:c.name, mode, address: mode === 'Delivery' ? address : '', slot:str(req.slot,60), note:str(req.note,200), pay, subtotal, fee, total:num(subtotal + fee), items});
+      if(pay === 'Online'){
+        try{ const link = await env.createPayLink(order); order = await db.updateOrder(order.id, {pay_url: link.url}); }
+        catch(e){ console.error('pay link failed', e); order = await db.updateOrder(order.id, {pay: 'Cash'}); order.payNote = 'Online payment is not available right now. Pay cash on delivery, or by UPI from My orders.'; }
+      }
+      if(mode === 'Delivery') await db.saveCustomer(Object.assign({}, c, {address}));
+      return order;
+    }
+    case 'myOrders': { const c = await me(); return db.listOrders({phone:c.phone, limit:30}); }
+    case 'cancelOrder': case 'sendUtr': {
+      const c = await me(), o = await db.getOrder(str(req.id,30));
+      if(!o || o.phone !== c.phone) fail('Order not found.');
+      if(req.action === 'cancelOrder'){ if(o.status !== 'New') fail('The shop has started this order. Please call to cancel.'); return db.updateOrder(o.id, {status:'Cancelled'}); }
+      const u = str(req.utr,30); if(!/^\d{12}$/.test(u)) fail('The UPI reference number has 12 digits.');
+      return db.updateOrder(o.id, {utr:u});
+    }
+    case 'adminData': await admin(); return adminData();
+    case 'updateOrder': {
+      await admin(); const o = await db.getOrder(str(req.id,30)) || fail('Order not found.'), patch = {};
+      if(STATUSES.includes(req.status)) patch.status = req.status;
+      if(req.paid === 'Yes' || req.paid === 'No') patch.paid = req.paid;
+      if(Object.keys(patch).length) await db.updateOrder(o.id, patch);
+      return adminData();
+    }
+    case 'saveProducts': {
+      await admin(); if(!Array.isArray(req.products) || !req.products.length || req.products.length > 5000) fail('Send 1 to 5000 products.');
+      const clean = req.products.map(cleanProduct), old = await db.listProducts(false);
+      const byId = new Map(old.map(p => [p.id, p])), byKey = new Map(old.map(p => [p.en + '|' + p.pack, p])), rows = new Map();
+      clean.forEach(p => { const ex = byId.get(p.id) || byKey.get(p.en + '|' + p.pack); if(ex){ p.id = ex.id; p.img = p.img || ex.img || ''; } else if(!p.id) p.id = env.uuid(); rows.set(p.id, p); });
+      await db.upsertProducts([...rows.values()]);
+      return adminData();
+    }
+    case 'deleteProduct': await admin(); await db.deleteProduct(str(req.id,60)); return adminData();
+    case 'saveSettings': { await admin(); const o = {}; SETTING_KEYS.forEach(k => o[k] = str(req.settings && req.settings[k], 200)); await db.setSettings(o); return adminData(); }
+    default: fail('Unknown request.');
+  } })();
+  if(MUTATING.has(req.action)) await db.touch();
+  return out;
+}
+
+/* Database adapter for the demo: data kept in the browser, and for tests. */
+function memDb(S, save){
+  const clone = x => x == null ? x : JSON.parse(JSON.stringify(x)), w = v => { if(save) save(); return v; };
+  S.rate = S.rate || {};
+  const live = k => S.rate[k] && S.rate[k].reset > Date.now();
+  return {
+    async getSettings(){ return clone(S.settings); },
+    async setSettings(o){ Object.assign(S.settings, o); w(); },
+    async listProducts(only){ return clone(S.products.filter(p => !only || p.avail !== false).sort((a,b) => (a.en + '|' + a.pack).localeCompare(b.en + '|' + b.pack))); },
+    async productsByIds(ids){ return clone(S.products.filter(p => ids.includes(p.id))); },
+    async upsertProducts(rows){ rows.forEach(r => { const i = S.products.findIndex(p => p.id === r.id); if(i < 0) S.products.push(clone(r)); else S.products[i] = clone(r); }); w(); },
+    async deleteProduct(id){ S.products = S.products.filter(p => p.id !== id); w(); },
+    async customerByPhone(ph){ return clone(S.customers.find(c => c.phone === ph) || null); },
+    async customerByToken(t){ return clone(S.customers.find(c => c.token && c.token === t) || null); },
+    async saveCustomer(c){ const i = S.customers.findIndex(x => x.phone === c.phone); if(i < 0) S.customers.push(clone(c)); else S.customers[i] = clone(c); w(); },
+    async listCustomers(n){ return clone(S.customers.slice(0, n).map(c => ({phone:c.phone, name:c.name, address:c.address}))); },
+    async createOrder(o){ const row = Object.assign(clone(o), {id:'W' + (1001 + S.orders.length), date:new Date().toLocaleString('en-IN'), paid:'No', utr:'', pay_url:'', status:'New'}); S.orders.push(row); w(); return clone(row); },
+    async getOrder(id){ return clone(S.orders.find(o => o.id === id) || null); },
+    async updateOrder(id, patch){ const o = S.orders.find(x => x.id === id); Object.assign(o, patch); w(); return clone(o); },
+    async listOrders({phone, limit}){ return clone((phone ? S.orders.filter(o => o.phone === phone) : S.orders).slice(-limit).reverse()); },
+    async countOrders(phone, status){ return S.orders.filter(o => o.phone === phone && o.status === status).length; },
+    async rateCheck(k, max){ if(live(k) && S.rate[k].n >= max) throw new UserError('Too many tries. Please wait 15 minutes and try again.'); },
+    async rateHit(k, secs){ if(live(k)) S.rate[k].n++; else S.rate[k] = {n:1, reset:Date.now() + secs * 1000}; w(); },
+    async touch(){}
+  };
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs = n => '₹' + (Math.round(n*100)/100).toLocaleString('en-IN');
+const mem = {};
+const get = (k,d) => { try{ const v = localStorage.getItem(k); if(v != null) return JSON.parse(v); }catch(e){} return k in mem ? mem[k] : d; };
+const put = (k,v) => { mem[k] = v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+
+/* demo backend: same rules, data kept in this browser */
+function sampleDb(){
+  const rows = `Rice & flour|Ponni rice|பொன்னி அரிசி|1 kg|68|62|🍚
+Rice & flour|Ponni rice|பொன்னி அரிசி|5 kg|340|305|🍚
+Rice & flour|Idli rice|இட்லி அரிசி|1 kg|55|50|🍚
+Rice & flour|Wheat flour|கோதுமை மாவு|1 kg|60|54|🌾
+Rice & flour|Rava|ரவை|500 g|35|32|🌾
+Dals|Toor dal|துவரம் பருப்பு|500 g|95|86|🫘
+Dals|Toor dal|துவரம் பருப்பு|1 kg|185|168|🫘
+Dals|Urad dal|உளுத்தம் பருப்பு|500 g|80|74|🫘
+Dals|Moong dal|பாசிப் பருப்பு|500 g|75|68|🫘
+Oil & spices|Sunflower oil|சூரியகாந்தி எண்ணெய்|1 L|165|150|🌻
+Oil & spices|Gingelly oil|நல்லெண்ணெய்|500 ml|210|195|🫙
+Oil & spices|Salt|உப்பு|1 kg|28|25|🧂
+Oil & spices|Sugar|சர்க்கரை|1 kg|52|48|🍬
+Oil & spices|Tamarind|புளி|500 g|110|98|🫙
+Oil & spices|Dry chilli|காய்ந்த மிளகாய்|250 g|90|82|🌶️
+Vegetables|Onion|வெங்காயம்|1 kg|45|40|🧅
+Vegetables|Tomato|தக்காளி|1 kg|40|36|🍅
+Vegetables|Potato|உருளைக்கிழங்கு|1 kg|42|38|🥔
+Fruits|Banana|வாழைப்பழம்|6 pieces|40|36|🍌
+Fruits|Apple|ஆப்பிள்|1 kg|220|199|🍎
+Dairy & drinks|Milk|பால்|500 ml|28|28|🥛
+Dairy & drinks|Curd|தயிர்|500 g|40|38|🥣
+Dairy & drinks|Tea powder|டீ தூள்|250 g|140|128|🍵
+Dairy & drinks|Coffee powder|காபி தூள்|200 g|150|138|☕
+Snacks|Biscuits|பிஸ்கட்|1 packet|30|28|🍪
+Home & care|Bath soap|குளியல் சோப்பு|3 pieces|120|108|🧼
+Home & care|Washing powder|சலவைத் தூள்|1 kg|140|126|🧺
+Home & care|Toothpaste|பற்பசை|150 g|110|99|🪥`;
+  return {customers:[], orders:[], settings:{upiId:'', deliveryFee:'20', freeAbove:'500', minOrder:'200', slots:'Today evening, Tomorrow morning', hours:'', area:'', fssai:''},
+    products: rows.split('\n').map((r,i) => { const [cat,en,ta,pack,mrp,price] = r.split('|'); return {id:'s'+i, cat, en, ta, pack, mrp:+mrp, price:+price, avail:true, img:''}; }),
+    icons: rows.split('\n').map(r => r.split('|')[6])};
+}
+const ICONS = {}; sampleDb().products.forEach((p,i) => ICONS[p.en] = sampleDb().icons[i]);
+const demoEnv = {uuid: () => Date.now().toString(36) + Math.random().toString(36).slice(2), online: false, isAdmin: p => p === 'demo', createPayLink: async () => { throw new Error('demo'); }};
+let demoState = get('sbm_demo', null);
+if(!demoState || !Array.isArray(demoState.products)){ demoState = sampleDb(); delete demoState.icons; }
+const demoDb = memDb(demoState, () => put('sbm_demo', demoState));
+async function api(action, data){
+  const req = Object.assign({action, token: user && user.token, password: adminPass}, data);
+  if(!API_URL){
+    try{ return JSON.parse(JSON.stringify(await handle(req, demoDb, demoEnv))); }
+    catch(e){ if(e instanceof UserError) throw e; console.error(e); throw new Error('Something went wrong. Please try again.'); }
+  }
+  let j;
+  try{
+    const res = await fetch(API_URL, {method:'POST', headers: SUPABASE_ANON_KEY ? {apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY} : {}, body: JSON.stringify(req)});
+    j = await res.json();
+  }catch(e){ throw new Error('Could not reach the shop. Check your internet and try again.'); }
+  if(!j.ok) throw new Error(j.error);
+  return j.data;
+}
+
+let products = [], settings = {}, user = get('sbm_user', null), cart = get('sbm_cart', {}), favs = get('sbm_favs', []);
+let cat = 'All', sort = 'name', adminPass = '', adminTab = 'Orders', adminDb = null, editing = null, shown = 60;
+let toastTimer;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3500); }
+const byId = id => products.find(p => p.id === id);
+const lines = () => Object.keys(cart).filter(byId).map(id => ({p: byId(id), qty: cart[id]}));
+const subtotal = () => lines().reduce((t,l) => t + l.p.price * l.qty, 0);
+const feeFor = (sub, mode) => mode === 'Delivery' && !(+settings.freeAbove && sub >= +settings.freeAbove) ? +settings.deliveryFee || 0 : 0;
+function setQty(id, q){ if(q <= 0) delete cart[id]; else cart[id] = Math.min(q, 50); put('sbm_cart', cart); badge(); }
+function badge(){ const n = lines().reduce((t,l) => t + l.qty, 0); $('#cartlink').textContent = n ? `Cart (${n}) ${rs(subtotal())}` : 'Cart'; $('#acc').textContent = user ? user.name.split(' ')[0] : 'Log in'; }
+const stepper = id => `<div class="qty"><button data-q="${esc(id)}" data-d="-1" aria-label="Less">−</button><b>${cart[id]}</b><button data-q="${esc(id)}" data-d="1" aria-label="More">+</button></div>`;
+
+/* ---------- views ---------- */
+function home(){
+  const q = $('#q').value.trim().toLowerCase();
+  const offers = p => p.mrp > p.price;
+  const cats = ['All','Offers','Favourites', ...new Set(products.map(p => p.cat))];
+  let list = products.filter(p => q ? (p.en+' '+p.ta+' '+p.cat+' '+tanglish(p.en)).toLowerCase().includes(q)
+    : cat === 'All' || p.cat === cat || (cat === 'Offers' && offers(p)) || (cat === 'Favourites' && favs.includes(p.en)));
+  const groups = {}; list.forEach(p => (groups[p.en] = groups[p.en] || []).push(p));
+  const off = p => p.mrp > p.price ? (p.mrp - p.price) / p.mrp : 0;
+  const keys = Object.keys(groups).sort((a,b) => { const x = groups[a][0], y = groups[b][0];
+    return sort === 'low' ? x.price - y.price : sort === 'high' ? y.price - x.price : sort === 'off' ? off(y) - off(x) : a.localeCompare(b); });
+  return `<div class="stack">
+  ${q || cat !== 'All' ? '' : `<div class="hero"><h1>Your family supermarket, now online</h1><p>Order from home. Pay by cash or UPI. Pick up at the shop or get it delivered${+settings.freeAbove ? `, free above ${rs(+settings.freeAbove)}` : ''}.</p></div>`}
+  <div class="chips">${cats.map(c => `<button data-cat="${esc(c)}" aria-pressed="${!q && c === cat}">${esc(c)}</button>`).join('')}</div>
+  <div class="bar"><h2>${q ? 'Search results' : esc(cat === 'All' ? 'All products' : cat)}</h2><select id="sort" aria-label="Sort by">${[['name','Name A–Z'],['low','Price: low to high'],['high','Price: high to low'],['off','Biggest discount']].map(([v,t]) => `<option value="${v}" ${v === sort ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+  <div class="grid">${keys.slice(0,shown).map(k => card(groups[k])).join('')}</div>
+  ${keys.length ? '' : products.length ? '<p>Nothing found. Try another word, or WhatsApp us and ask.</p>' : '<p>The shop is adding its products. Please call or WhatsApp us to order.</p>'}
+  ${keys.length > shown ? '<button data-act="more">Show more products</button>' : ''}</div>`;
+}
+const TANGLISH = {'rice':'arisi','dal':'paruppu','salt':'uppu','sugar':'sakkarai seeni','oil':'ennai','onion':'vengayam','tomato':'thakkali','potato':'urulai kizhangu','milk':'paal','curd':'thayir','tamarind':'puli','chilli':'milagai','banana':'vazhaipazham','flour':'mavu','toor':'thuvaram','urad':'ulundhu','moong':'pasi','wheat':'gothumai','rava':'ravai'};
+const tanglish = n => n.toLowerCase().split(' ').map(w => TANGLISH[w] || '').join(' ');
+const pick = {};
+function card(g){
+  const p = g.find(x => x.id === pick[g[0].en]) || g[0];
+  const pct = p.mrp > p.price ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0;
+  return `<div class="card">${pct ? `<span class="off">${pct}% off</span>` : ''}
+  <button class="fav" data-fav="${esc(p.en)}" aria-label="Favourite" aria-pressed="${favs.includes(p.en)}">${favs.includes(p.en) ? '♥' : '♡'}</button>
+  <div class="pic">${p.img && /^https:\/\//.test(p.img) ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : ICONS[p.en] || '🛒'}</div>
+  <b>${esc(p.en)}</b><span class="ta">${esc(p.ta)}</span>
+  <div class="end">${g.length > 1 ? `<select data-pack="${esc(g[0].en)}" aria-label="Pack size">${g.map(x => `<option value="${esc(x.id)}" ${x.id === p.id ? 'selected' : ''}>${esc(x.pack)}</option>`).join('')}</select>` : `<span class="mute">${esc(p.pack)}</span>`}
+  <div class="price"><b>${rs(p.price)}</b>${pct ? `<s class="mute">${rs(p.mrp)}</s>` : ''}</div>
+  ${cart[p.id] ? stepper(p.id) : `<button class="go" data-q="${esc(p.id)}" data-d="1">Add</button>`}</div></div>`;
+}
+function cartView(){
+  const l = lines(), sub = subtotal(), saved = l.reduce((t,x) => t + Math.max(0, x.p.mrp - x.p.price) * x.qty, 0);
+  if(!l.length) return `<div class="stack narrow"><h2>Your cart is empty</h2><a class="btn go" href="#home">Browse products</a></div>`;
+  return `<div class="stack narrow"><h2>Your cart</h2><div class="box">${l.map(x => `<div class="line"><span><b>${esc(x.p.en)}</b> · ${esc(x.p.pack)}<br><span class="mute">${rs(x.p.price)} each</span></span>${stepper(x.p.id)}<b>${rs(x.p.price*x.qty)}</b></div>`).join('')}
+  <div class="sum total"><span>Subtotal</span><span>${rs(sub)}</span></div>${saved ? `<div class="tag">You save ${rs(saved)}</div>` : ''}</div>
+  <a class="btn go" href="${user ? '#checkout' : '#account'}">${user ? 'Checkout' : 'Log in to checkout'}</a></div>`;
+}
+function account(){
+  if(user) return `<div class="stack narrow"><h2>Hello, ${esc(user.name)}</h2><div class="box">Mobile: ${esc(user.phone)}<br>Address: ${esc(user.address || 'Not saved yet')}</div><a class="btn" href="#orders">My orders</a><button data-act="logout">Log out</button></div>`;
+  return `<form class="box stack narrow" data-form="login"><h3>Log in with your mobile number</h3><label>Mobile number<input name="phone" inputmode="numeric" autocomplete="tel" required></label><label>Your name (first time only)<input name="name" autocomplete="name"></label><p class="err"></p><button class="go">Continue</button></form>`;
+}
+function checkout(){
+  if(!user){ location.hash = 'account'; return ''; }
+  if(!lines().length) return cartView();
+  const slots = String(settings.slots || '').split(',').map(s => s.trim()).filter(Boolean);
+  return `<form class="stack narrow" data-form="order"><h2>Checkout</h2>
+  <div class="box stack"><h3>Delivery or pickup</h3><label class="opt"><input type="radio" name="mode" value="Delivery" checked> Home delivery</label><label class="opt"><input type="radio" name="mode" value="Pickup"> I will pick up at the shop</label>
+  <label id="addr">Delivery address<textarea name="address" rows="3">${esc(user.address)}</textarea></label>
+  ${slots.length ? `<label>When<select name="slot">${slots.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>` : ''}
+  <label>Note for the shop<input name="note"></label></div>
+  <div class="box stack"><h3>Payment</h3><label class="opt"><input type="radio" name="pay" value="Cash" checked> Cash on delivery or pickup</label>
+  ${settings.online ? '<label class="opt"><input type="radio" name="pay" value="Online"> Pay online now (UPI or card). Confirmed automatically</label>' : ''}
+  ${settings.upiId ? '<label class="opt"><input type="radio" name="pay" value="UPI"> UPI now (GPay, PhonePe, Paytm)</label>' : '<span class="mute">UPI payment appears once the shop adds its UPI ID.</span>'}</div>
+  <div class="box" id="summary"></div><p class="err"></p><button class="go">Place order</button></form>`;
+}
+function summary(){
+  const f = $('[data-form=order]'); if(!f) return;
+  const mode = f.mode.value, sub = subtotal(), fee = feeFor(sub, mode);
+  $('#addr').hidden = mode !== 'Delivery';
+  $('#summary').innerHTML = `<div class="sum"><span>Subtotal</span><span>${rs(sub)}</span></div><div class="sum"><span>Delivery</span><span>${fee ? rs(fee) : 'Free'}</span></div><div class="sum total"><span>To pay</span><span>${rs(sub+fee)}</span></div>`;
+}
+const waText = o => [`*Order ${o.id} - Sri Balamurugan Super Market*`, ...o.items.map((i,n) => `${n+1}. ${i.en} ${i.pack} × ${i.qty} = ${rs(i.price*i.qty)}`), `Total: ${rs(o.total)} (${o.pay})`, `${o.name}, ${o.phone}`, o.mode + (o.address ? ': ' + o.address : ''), o.slot, o.note].filter(Boolean).join('\n');
+const wa = (num, text) => `https://wa.me/${esc(num)}?text=${encodeURIComponent(text)}`;
+const upiLink = o => `upi://pay?pa=${encodeURIComponent(settings.upiId)}&pn=${encodeURIComponent('Sri Balamurugan Super Market')}&am=${o.total.toFixed ? o.total.toFixed(2) : o.total}&cu=INR&tn=${encodeURIComponent('Order ' + o.id)}`;
+function orderCard(o){
+  const flow = ['New','Accepted','Packed', ...(o.mode === 'Delivery' ? ['Out for delivery'] : []), 'Completed'], at = flow.indexOf(o.status);
+  const online = o.pay === 'Online' && o.paid !== 'Yes' && o.status !== 'Cancelled' && /^https:\/\//.test(o.pay_url || '');
+  const due = o.pay === 'UPI' && o.paid !== 'Yes' && o.status !== 'Cancelled';
+  return `<div class="box stack"><div class="bar"><h3>Order ${esc(o.id)}</h3><span class="tag">${esc(o.status)}</span></div>
+  <span class="mute">${esc(o.date)} · ${esc(o.mode)} · ${esc(o.pay)}${o.paid === 'Yes' ? ' · Paid' : ''}</span>
+  ${o.status === 'Cancelled' ? '' : `<ol class="steps">${flow.map((s,i) => `<li class="${i <= at ? 'done' : ''}">${s}</li>`).join('')}</ol>`}
+  <div>${o.items.map(i => `<div class="sum"><span>${esc(i.en)} ${esc(i.pack)} × ${+i.qty}</span><span>${rs(i.price*i.qty)}</span></div>`).join('')}<div class="sum total"><span>Total${+o.fee ? ' with delivery' : ''}</span><span>${rs(+o.total)}</span></div></div>
+  ${online ? `<div class="stack"><a class="btn go" href="${esc(o.pay_url)}" target="_blank" rel="noopener">Pay ${rs(+o.total)} now</a><span class="mute">This page updates by itself after you pay.</span></div>` : ''}
+  ${due && settings.upiId ? (o.utr ? '<span class="tag">Payment reference sent. The shop will check it.</span>' : `<div class="stack"><b>Pay ${rs(+o.total)} by UPI</b><div id="qr" data-qr="${esc(upiLink(o))}"></div><span class="mute">UPI ID: ${esc(settings.upiId)}</span><a class="btn go" href="${esc(upiLink(o))}">Open UPI app</a><form class="stack" data-form="utr" data-id="${esc(o.id)}"><label>After paying, enter the 12-digit UPI reference<input name="utr" inputmode="numeric" required></label><p class="err"></p><button>Send reference</button></form></div>`) : ''}
+  <div class="bar"><a class="btn" target="_blank" rel="noopener" href="${wa(WHATSAPP, waText(o))}">Send on WhatsApp</a><button data-act="reorder" data-id="${esc(o.id)}">Order again</button>${o.status === 'New' ? `<button data-act="cancel" data-id="${esc(o.id)}">Cancel order</button>` : ''}</div></div>`;
+}
+let mine = [];
+async function ordersView(){
+  if(!user) return account();
+  mine = await api('myOrders');
+  return `<div class="stack narrow"><div class="bar"><h2>My orders</h2><button data-act="refresh">Refresh</button></div>${mine.map(orderCard).join('') || '<p>No orders yet.</p>'}</div>`;
+}
+function adminView(){
+  if(!adminDb) return `<form class="stack narrow box" data-form="admin"><h2>Shop owner</h2><label>Admin password<input name="password" type="password" required></label>${API_URL ? '' : '<span class="mute">Demo password: demo</span>'}<p class="err"></p><button class="go">Open</button></form>`;
+  const d = adminDb, open = d.orders.filter(o => !['Completed','Cancelled'].includes(o.status));
+  let body = '';
+  if(adminTab === 'Orders') body = d.orders.map(o => `<div class="box stack"><div class="bar"><h3>${esc(o.id)} · ${rs(+o.total)}</h3><span class="mute">${esc(o.date)}</span></div>
+    <span><b>${esc(o.name)}</b> · ${esc(o.phone)}<br>${esc(o.mode)} ${esc(o.address)} ${esc(o.slot)}${o.note ? '<br>Note: ' + esc(o.note) : ''}<br>${esc(o.pay)} · Paid: ${esc(o.paid)}${o.utr ? ' · UPI ref ' + esc(o.utr) : ''}</span>
+    <div>${o.items.map(i => `<div class="sum"><span>${esc(i.en)} ${esc(i.pack)}</span><span>× ${+i.qty}</span></div>`).join('')}</div>
+    <div class="bar"><select data-status="${esc(o.id)}" aria-label="Order status">${STATUSES.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+    <button data-act="paid" data-id="${esc(o.id)}">${o.paid === 'Yes' ? 'Mark unpaid' : 'Mark paid'}</button><a class="btn" target="_blank" rel="noopener" href="${wa('91' + o.phone, `Sri Balamurugan Super Market: your order ${o.id} (${rs(+o.total)}) is ${o.status}.`)}">Tell customer</a></div></div>`).join('') || '<p>No orders yet.</p>';
+  if(adminTab === 'Products'){ const p = editing || {avail:true};
+    body = `<form class="box stack" data-form="product"><h3>${editing ? 'Edit product' : 'Add product'}</h3><div class="two">${[['en','Name'],['ta','Tamil name'],['cat','Category'],['pack','Pack size'],['mrp','MRP'],['price','Selling price'],['img','Photo link (https)']].map(([k,t]) => `<label>${t}<input name="${k}" value="${esc(p[k])}"></label>`).join('')}</div>
+    <label class="opt"><input type="checkbox" name="avail" ${String(p.avail) !== 'false' ? 'checked' : ''}> In stock</label><p class="err"></p><button class="go">Save product</button></form>
+    <div class="box stack"><h3>Import from billing software</h3><span class="mute">Choose your POS backup file. Only name, category, pack, MRP and selling price are sent.</span><input type="file" id="pos" accept=".json"></div>
+    <div class="box"><input id="pfind" type="search" placeholder="Find a product" aria-label="Find a product">${d.products.map(x => `<div class="line" data-name="${esc((x.en+' '+x.ta).toLowerCase())}"><span><b>${esc(x.en)}</b> ${esc(x.pack)} · ${rs(+x.price)}${String(x.avail) === 'false' ? ' <span class="tag">Out of stock</span>' : ''}</span><button data-act="edit" data-id="${esc(x.id)}">Edit</button><button data-act="del" data-id="${esc(x.id)}">Delete</button></div>`).join('')}</div>`; }
+  if(adminTab === 'Customers') body = `<div class="box">${d.customers.map(c => { const o = d.orders.filter(x => x.phone === c.phone && x.status !== 'Cancelled'); return `<div class="line"><span><b>${esc(c.name)}</b> · ${esc(c.phone)}<br><span class="mute">${o.length} orders · ${rs(o.reduce((t,x) => t + +x.total, 0))} ${esc(c.address)}</span></span></div>`; }).join('') || 'No customers yet.'}</div>`;
+  if(adminTab === 'Shop settings') body = `<form class="box stack" data-form="settings">${[['upiId','UPI ID for payments'],['deliveryFee','Delivery charge (₹)'],['freeAbove','Free delivery above (₹)'],['minOrder','Minimum delivery order (₹)'],['slots','Delivery times (separate with commas)'],['hours','Opening hours'],['area','Delivery area'],['fssai','FSSAI licence number']].map(([k,t]) => `<label>${t}<input name="${k}" value="${esc(d.settings[k])}"></label>`).join('')}<p class="err"></p><button class="go">Save settings</button></form>`;
+  return `<div class="stack"><div class="bar"><h2>Shop owner</h2><span><span class="tag">${open.length} open orders</span> <span class="tag">${rs(d.orders.filter(o => o.status === 'Completed').reduce((t,o) => t + +o.total, 0))} completed sales</span></span></div>
+  <div class="chips">${['Orders','Products','Customers','Shop settings'].map(t => `<button data-tab="${t}" aria-pressed="${t === adminTab}">${t}</button>`).join('')}<button data-act="areload">Refresh</button><button data-act="csv">Download orders (CSV)</button></div>${body}</div>`;
+}
+
+/* ---------- new order alert: checks every 30 seconds while the owner page is logged in ---------- */
+let audio, known, ringTimer;
+function beep(){
+  if(!audio) return;
+  audio.resume();
+  [0, .3, .6].forEach(t => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; g.gain.value = .4; o.connect(g); g.connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .2); });
+}
+function stopRing(){ clearInterval(ringTimer); ringTimer = null; $('#ring').hidden = true; }
+let lastCheck = 0, lastCust = 0, live = false, sig = '', pingTimer;
+const typing = () => { const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+function startAlerts(){ known = new Map(adminDb.orders.map(o => [o.id, o.utr || ''])); sig = orderSig(adminDb.orders); lastCheck = Date.now(); }
+const orderSig = list => JSON.stringify(list.map(o => [o.id, o.status, o.paid, o.utr]));
+async function checkOrders(){
+  if(!adminDb) return; lastCheck = Date.now();
+  let d; try{ d = await api('adminData'); }catch(e){ toast('Order check failed. Check the internet.'); return; }
+  const fresh = d.orders.filter(o => !known.has(o.id) && o.status === 'New');
+  const paid = d.orders.filter(o => known.has(o.id) && !known.get(o.id) && o.utr);
+  d.orders.forEach(o => known.set(o.id, o.utr || ''));
+  const changed = orderSig(d.orders) !== sig; sig = orderSig(d.orders);
+  if(!changed && !fresh.length && !paid.length) return;
+  adminDb = d;
+  if(fresh.length || paid.length){
+    $('#ring').textContent = [fresh.length && 'New order ' + fresh.map(o => o.id).join(', '), paid.length && 'Payment reference sent for ' + paid.map(o => o.id).join(', ')].filter(Boolean).join(' · ') + ' - tap to stop ringing';
+    $('#ring').hidden = false;
+    if(!ringTimer){ beep(); ringTimer = setInterval(beep, 3000); }
+  }
+  if(route() === 'admin' && adminTab === 'Orders' && !typing()){ const y = scrollY; await render(); scrollTo(0, y); }
+}
+$('#ring').addEventListener('click', () => { stopRing(); adminTab = 'Orders'; if(route() === 'admin') render(); else location.hash = 'admin'; });
+async function refreshCustomer(){
+  if(route() !== 'orders' || !user || document.hidden || typing()) return; lastCust = Date.now();
+  const y = scrollY; await render(); scrollTo(0, y);
+}
+/* Live updates: the database changes a tiny "ping" row after every order or payment, and every open page hears it at once.
+   Slow checks stay as a backup in case the live connection drops. */
+function onPing(){ clearTimeout(pingTimer); pingTimer = setTimeout(() => { checkOrders(); refreshCustomer(); }, 700); }
+function startLive(){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  s.onload = () => { try{ window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY).channel('shop-pings').on('postgres_changes', {event:'*', schema:'public', table:'pings'}, onPing).subscribe(st => { live = st === 'SUBSCRIBED'; }); }catch(e){} };
+  document.head.appendChild(s);
+}
+setInterval(() => {
+  if(adminDb && Date.now() - lastCheck >= (live ? 120000 : 30000)) checkOrders();
+  if(Date.now() - lastCust >= (live ? 120000 : 20000)) refreshCustomer();
+}, 10000);
+function saveCsv(name, rows){
+  const text = rows.map(r => r.map(v => { v = String(v == null ? '' : v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], {type:'text/csv'})); a.download = name; a.click();
+  toast('Saved ' + name + '. Check your downloads.');
+}
+
+/* ---------- routing and events ---------- */
+const route = () => location.hash.slice(1) || 'home';
+let turn = 0;
+async function render(){
+  const mineTurn = ++turn, r = route();
+  const views = {home, cart: cartView, account, checkout, orders: ordersView, admin: adminView};
+  let html;
+  try{ html = await (views[r] || home)(); }catch(e){ html = `<p class="err">${esc(e.message)}</p>${user ? '<button data-act="logout">Log out</button>' : ''}`; }
+  if(mineTurn !== turn) return;
+  $('#view').innerHTML = html; badge(); summary();
+  document.querySelectorAll('[data-qr]').forEach(el => { if(window.QRCode) new QRCode(el, {text: el.dataset.qr, width: 180, height: 180}); else el.hidden = true; });
+}
+async function loadCatalog(){
+  const c = await api('catalog'); products = c.products.map(p => Object.assign(p, {price:+p.price, mrp:+p.mrp})); settings = c.settings;
+  $('#shopinfo').textContent = [settings.hours && 'Open: ' + settings.hours, settings.area && 'We deliver to: ' + settings.area, settings.fssai && 'FSSAI Lic. No. ' + settings.fssai].filter(Boolean).join(' · ');
+}
+async function adminDo(action, data){ adminDb = await api(action, data); await loadCatalog(); render(); }
+const armed = new WeakSet();
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const d = b.dataset, y = scrollY;
+  try{
+    if(d.q){ setQty(d.q, (cart[d.q] || 0) + +d.d); await render(); scrollTo(0, y); }
+    else if(d.cat){ cat = d.cat; shown = 60; $('#q').value = ''; render(); }
+    else if(d.fav){ favs = favs.includes(d.fav) ? favs.filter(x => x !== d.fav) : [...favs, d.fav]; put('sbm_favs', favs); await render(); scrollTo(0, y); }
+    else if(d.tab){ adminTab = d.tab; editing = null; render(); }
+    else if(d.act){
+      if(['cancel','del'].includes(d.act) && !armed.has(b)){ armed.add(b); b.textContent = 'Tap again to confirm'; return; }
+      if(d.act === 'more'){ shown += 60; await render(); scrollTo(0, y); }
+      if(d.act === 'logout'){ user = null; put('sbm_user', null); location.hash = 'home'; render(); }
+      if(d.act === 'refresh') render();
+      if(d.act === 'cancel'){ await api('cancelOrder', {id:d.id}); render(); }
+      if(d.act === 'reorder'){ let miss = 0; mine.find(o => o.id === d.id).items.forEach(i => byId(i.id) ? setQty(i.id, +i.qty) : miss++); if(miss) toast(miss + ' item(s) no longer available'); location.hash = 'cart'; }
+      if(d.act === 'areload') adminDo('adminData');
+      if(d.act === 'csv') saveCsv('orders-' + new Date().toISOString().slice(0,10) + '.csv', [['Order','Date','Name','Phone','Mode','Address','Slot','Payment','Paid','UPI ref','Status','Total','Items']].concat(adminDb.orders.map(o => [o.id, o.date, o.name, o.phone, o.mode, o.address, o.slot, o.pay, o.paid, o.utr, o.status, o.total, o.items.map(i => i.en + ' ' + i.pack + ' x' + i.qty).join('; ')])));
+      if(d.act === 'paid') adminDo('updateOrder', {id:d.id, paid: adminDb.orders.find(o => o.id === d.id).paid === 'Yes' ? 'No' : 'Yes'});
+      if(d.act === 'edit'){ editing = adminDb.products.find(p => p.id === d.id); await render(); scrollTo(0, 0); }
+      if(d.act === 'del') await adminDo('deleteProduct', {id:d.id});
+    }
+  }catch(err){ toast(err.message); }
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, kind = f.dataset.form, v = Object.fromEntries(new FormData(f)), btn = f.querySelector('button:not([type=button])'), err = f.querySelector('.err');
+  btn.disabled = true; err.textContent = '';
+  try{
+    if(kind === 'login'){ user = await api('login', v); put('sbm_user', user); location.hash = lines().length ? 'checkout' : 'home'; }
+    if(kind === 'order'){
+      const o = await api('placeOrder', Object.assign(v, {items: lines().map(l => ({id:l.p.id, qty:l.qty}))}));
+      cart = {}; put('sbm_cart', cart); if(v.address){ user.address = v.address; put('sbm_user', user); }
+      toast(o.payNote || 'Order ' + o.id + ' placed');
+      if(o.pay === 'Online' && /^https:\/\//.test(o.pay_url || '')) location.href = o.pay_url; else location.hash = 'orders';
+    }
+    if(kind === 'utr'){ await api('sendUtr', {id: f.dataset.id, utr: v.utr}); render(); }
+    if(kind === 'admin'){
+      const AC = window.AudioContext || window.webkitAudioContext; if(AC && !audio) audio = new AC();  // sound must start from a tap
+      adminPass = v.password; adminDb = await api('adminData'); startAlerts(); beep(); render(); }
+    if(kind === 'product'){ const p = Object.assign({id: editing && editing.id}, v, {avail: !!v.avail}); adminDb = await api('saveProducts', {products:[p]}); editing = null; await loadCatalog(); toast('Saved'); render(); }
+    if(kind === 'settings'){ await adminDo('saveSettings', {settings:v}); toast('Settings saved'); }
+  }catch(x){ err.textContent = x.message; }
+  btn.disabled = false;
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  try{
+    if(t.id === 'sort'){ sort = t.value; render(); }
+    if(t.dataset.pack){ pick[t.dataset.pack] = t.value; const y = scrollY; await render(); scrollTo(0, y); }
+    if(t.name === 'mode') summary();
+    if(t.dataset.status) await adminDo('updateOrder', {id: t.dataset.status, status: t.value});
+    if(t.id === 'pos'){
+      const data = JSON.parse(await t.files[0].text());
+      const list = (data.products || []).filter(p => p.en && +p.price > 0).map(p => ({cat:p.cat, en:p.en, ta:p.ta, pack:p.wt, mrp:p.mrp, price:p.price, avail:true}));
+      if(!list.length) throw new Error('No products found in that file.');
+      if(!API_URL && adminDb.products.some(p => /^s\d+$/.test(p.id))){ demoState.products = []; put('sbm_demo', demoState); }
+      await adminDo('saveProducts', {products:list}); toast(list.length + ' products imported');
+    }
+  }catch(err){ toast(err.message); }
+});
+document.addEventListener('input', e => {
+  if(e.target.id === 'q'){ shown = 60; if(route() !== 'home') location.hash = 'home'; else render(); }
+  if(e.target.id === 'pfind') document.querySelectorAll('[data-name]').forEach(r => r.hidden = !r.dataset.name.includes(e.target.value.toLowerCase()));
+});
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+$('#demo').hidden = !!API_URL;
+startLive();
+loadCatalog().then(render).catch(e => $('#view').innerHTML = `<p class="err">${esc(e.message)}</p>`);
+</script>
